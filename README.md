@@ -74,24 +74,19 @@ REST-API/
 
 ## Быстрый старт
 
-### Windows (w64devkit)
+### Windows (MSVC, Windows 10/11 SDK)
 
-Проект протестирован с портативным GCC-дистрибутивом
-[w64devkit](https://github.com/skeeto/w64devkit/releases).
+Установите Visual Studio Build Tools с компонентом «Desktop development with C++» и Windows SDK.
 
 ```powershell
-# 1. Убедитесь, что sqlite3.dll лежит рядом с .exe, ИЛИ
-#    используется встроенный winsqlite3.dll (Windows 10+).
-
-# 2. Сборка
-cd C:\wp\cpp\REST-API
-Remove-Item -Recurse -Force CMakeCache.txt, CMakeFiles, build.ninja, .ninja_deps, .ninja_log, cmake_install.cmake -ErrorAction SilentlyContinue
-cmake .
-cmake --build .
-
-# 3. Запуск
-.\rest_server.exe
+cmake -S . -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure
+.\build\Release\rest_server.exe
 ```
+
+MSVC использует системную WinSQLite (winsqlite3.lib / winsqlite3.dll).
+При использовании MinGW необходимо установить пакет SQLite3 для соответствующей архитектуры.
 
 ### Linux (Ubuntu/Debian) 
 [cmake](https://cmake.org/download/).
@@ -191,15 +186,9 @@ curl http://localhost:8080/api/v1.1/auth/users \
 
 ## Решение проблем
 
-### `sqlite3.dll not found`
+### Ошибка подключения SQLite
 
-**Причина:** Windows не нашла SQLite.
-**Решение:**
-- Скачайте `sqlite3.dll` с https://www.sqlite.org/download.html
-  (раздел **Precompiled Binaries for Windows**).
-- Положите рядом с `rest_server.exe`.
-- **Или** запустите на Windows 10/11 — подхватится встроенный
-  `winsqlite3.dll` из `C:\Windows\System32`.
+Для MSVC проверьте наличие Windows SDK и Windows 10/11. Для Linux, macOS и других Windows-компиляторов CMake использует установленный пакет SQLite3 с заголовками и библиотекой.
 
 ### `[ERROR] bind: Address already in use`
 
@@ -214,7 +203,7 @@ Stop-Process -Name rest_server -Force
 Или измените порт в `main.cpp`:
 
 ```cpp
-svr.listen("0.0.0.0", 8081);
+svr.listen("127.0.0.1", 8081);
 ```
 
 ### 401 Unauthorized после логина

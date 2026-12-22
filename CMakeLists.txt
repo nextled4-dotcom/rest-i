@@ -23,10 +23,13 @@ target_link_libraries(rest_server PRIVATE Threads::Threads)
 # Платформенные зависимости
 # ----------------------------------------------------------------------------
 if(WIN32)
-    # Windows: сокеты линкуются отдельно
     target_link_libraries(rest_server PRIVATE ws2_32)
+endif()
+if(MSVC)
+    # Windows SDK supplies the import library and ABI-correct header.
+    target_compile_definitions(rest_server PRIVATE REST_USE_WINSQLITE)
+    target_link_libraries(rest_server PRIVATE winsqlite3)
 else()
-    # Linux / macOS: системная SQLite
     find_package(SQLite3 REQUIRED)
     target_link_libraries(rest_server PRIVATE SQLite3::SQLite3)
 endif()

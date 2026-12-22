@@ -43,7 +43,8 @@ def run(executable):
                                       stderr=subprocess.STDOUT)
             try:
                 for _ in range(100):
-                    assert server.poll() is None, "Server exited before health check"
+                    code = server.poll()
+                    assert code is None, f"Server exited before health check: {code} (0x{code & 0xFFFFFFFF:08X})"
                     try:
                         assert request("/health", 200)["status"] == "ok"
                         break

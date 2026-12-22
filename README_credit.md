@@ -9,7 +9,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 macOS без CMake: `xcrun clang++ -std=c++17 -pthread main.cpp -lsqlite3 -o rest_server`.
-Windows: CMake + MSVC; SQLite загружается исходным загрузчиком, сначала sqlite3.dll, затем системная winsqlite3.dll. Для запуска сервера запустите build/rest_server (Windows build/Release/rest_server.exe) из корня проекта. Сервер слушает только 127.0.0.1:8080. Откройте frontend/index.html. Учебные логины user1/user1, admin1/admin1, owner1/owner1. Используйте изолированную локальную БД; не размещайте исходный учебный сервер в интернете.
+Windows: CMake + MSVC и Windows 10/11 SDK. Сервер компонуется с winsqlite3.lib и использует системную winsqlite3.dll. При использовании другого компилятора требуется установленный пакет SQLite3 с заголовками и CMake-конфигурацией. Для запуска сервера запустите build/rest_server (Windows build/Release/rest_server.exe) из корня проекта. Сервер слушает только 127.0.0.1:8080. Откройте frontend/index.html. Учебные логины user1/user1, admin1/admin1, owner1/owner1. Используйте изолированную локальную БД; не размещайте исходный учебный сервер в интернете.
 
 ## API
 POST /api/v1.1/works/calc-individual (Bearer-токен).
