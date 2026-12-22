@@ -27,6 +27,6 @@ c++ -std=c++17 tests/credit_cli.cpp -o credit_cli
 echo '{"payment_type":1,"principal":120000,"annual_rate_percent":12,"term_months":12}' | ./credit_cli
 ```
 GET /api/v1.1/admin/run-tests: 20 исходных + 43 модульных проверки; доступ admin/owner.
-GitHub Actions: матрица Linux, Windows и macOS. Выполняются сборка CMake, CTest (43 проверки) и HTTP-проверка через tests/ci_smoke.py: запуск сервера с новой БД, проверка доступности, авторизации, корректных и ошибочных расчётов, встроенных 63 тестов. Результаты CI доступны на вкладке Actions.
+GitHub Actions: каждый push/PR проверяется на Linux и Windows. Ручной запуск workflow_dispatch включает также macOS. Выполняются сборка CMake, CTest (43 проверки) и HTTP-проверка через tests/ci_smoke.py: запуск сервера с новой БД, проверка доступности, авторизации, корректных и ошибочных расчётов, встроенных 63 тестов. Результаты CI доступны на вкладке Actions.
 
 Для самостоятельного запуска HTTP-проверки после сборки: `python tests/ci_smoke.py build`. Требуется свободный порт 8080. Скрипт использует временную БД.
