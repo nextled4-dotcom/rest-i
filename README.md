@@ -1,3 +1,15 @@
+# Модель расчета платежей по кредитным продуктам
+
+**Глазунов Илья Александрович, УИБО-04-25.**
+
+[![C++ Build and Tests](https://github.com/nextled4-dotcom/rest-i/actions/workflows/ci.yml/badge.svg)](https://github.com/nextled4-dotcom/rest-i/actions/workflows/ci.yml)
+
+Учебный вариант на C++17: прямой и обратный расчёт аннуитетных и дифференцированных платежей. Инструкция по сборке, API, тестированию и ограничениям модели: [README_credit.md](README_credit.md).
+
+Исходный сервер: [mal-corp/rest-c](https://github.com/mal-corp/rest-c), лицензия MIT. Вариант запускается локально на 127.0.0.1.
+
+---
+
 # Описание проекта (REST-API C++ RBAC)
 
 Проект собирается **без внешних зависимостей** (кроме SQLite) и работает
@@ -238,3 +250,6 @@ Remove-Item data\rest.db
 Учебный проект. Сторонние библиотеки:
 - [`cpp-httplib`](https://github.com/yhirose/cpp-httplib) — MIT.
 - [`SQLite`](https://sqlite.org) — Public Domain.
+## Индивидуальный вариант: кредитные платежи
+
+См. [README_credit.md](README_credit.md).

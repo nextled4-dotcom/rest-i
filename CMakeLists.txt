@@ -30,3 +30,8 @@ else()
     find_package(SQLite3 REQUIRED)
     target_link_libraries(rest_server PRIVATE SQLite3::SQLite3)
 endif()
+
+enable_testing()
+add_executable(credit_tests tests/test_credit.cpp)
+add_executable(credit_cli tests/credit_cli.cpp)
+add_test(NAME credit_unit_tests COMMAND credit_tests)

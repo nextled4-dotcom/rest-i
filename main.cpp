@@ -88,7 +88,7 @@ int main() {
     std::cout << "  Healthcheck: http://localhost:8080/health"  << std::endl;
     std::cout << "=============================================" << std::endl;
 
-    svr.listen("0.0.0.0", 8080);
+    svr.listen("127.0.0.1", 8080);
 
     sqlite3_close(db);
     return 0;

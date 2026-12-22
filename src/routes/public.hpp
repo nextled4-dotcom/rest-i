@@ -19,6 +19,7 @@
 #include "../json.hpp"
 #include "../crypto.hpp"
 #include "auth.hpp"
+#include "../modules/individual/variant_tests.hpp"
 
 namespace Public {
     using namespace std;
@@ -125,6 +126,8 @@ namespace Public {
                 {"Config: MAX_HISTORY > 0",      MAX_HISTORY_LIMIT > 0},
             };
 
+            const auto own = TaskVariant::runTests();
+            tests.insert(tests.end(), own.begin(), own.end());
             int passed = 0;
             JArr cases;
             for (size_t i = 0; i < tests.size(); ++i) {
@@ -137,10 +140,10 @@ namespace Public {
             }
 
             JObj rep;
-            rep.str("status", passed == 20 ? "success" : "failed");
-            rep.int_("total_tests", 20);
+            rep.str("status", passed == static_cast<int>(tests.size()) ? "success" : "failed");
+            rep.int_("total_tests", tests.size());
             rep.int_("passed", passed);
-            rep.int_("failed", 20 - passed);
+            rep.int_("failed", static_cast<int>(tests.size()) - passed);
             rep.raw("test_cases", cases.str());
             res.set_content(rep.str(), "application/json");
         });
